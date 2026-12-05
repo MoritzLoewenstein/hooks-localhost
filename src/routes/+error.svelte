@@ -3,7 +3,7 @@
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 
-	let { form } = $props();
+	const form = $derived(page.form);
 
 	let email = $state('');
 </script>

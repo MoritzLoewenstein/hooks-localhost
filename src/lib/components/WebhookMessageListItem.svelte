@@ -28,9 +28,10 @@
 		<span class="content-type">[{message.headers['content-type']}]</span>
 	{/if}
 	{#if message.timestamp}
-		<span class="timestamp"
-			><RelativeDays timestamp={message.timestamp} /> {formatTime(message.timestamp)}</span
-		>
+		<span class="timestamp">
+			<RelativeDays timestamp={message.timestamp} />
+			{formatTime(message.timestamp)}
+		</span>
 	{/if}
 	<button class="btn-secondary replay-btn" onclick={() => onReplay(message)}>↻ Replay</button>
 </li>

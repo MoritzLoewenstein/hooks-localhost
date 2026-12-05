@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   pull_request:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       DATABASE_URL: file:./data/db.sqlite
     steps:
@@ -20,20 +20,16 @@ jobs:
 
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version-file: 'package.json'
+          node-version-file: package.json
 
-      - run: npm ci
+      - name: Install pinned pnpm
+        working-directory: ${{ runner.temp }}
+        run: npm install --global "pnpm@$(node -p "require('$GITHUB_WORKSPACE/package.json').devEngines.packageManager.version")"
 
-      - run: npm run prisma:generate
-
-      - run: npm run check
-
-      - run: npm run lint
-
-      #- name: Run integration tests
-      #  run: |
-      #    npx playwright install
-      #    npm run test:integration
-
-      #- name: Run unit tests
-      #  run: npm run test:unit
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm prisma:generate
+      - run: pnpm check
+      - run: pnpm lint
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test --browser.headless
+      - run: pnpm build

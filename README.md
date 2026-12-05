@@ -71,6 +71,39 @@ docker compose up -d
 The application will be available at `http://localhost:3000` (or your configured PORT).
 The websocket server runs on the same port as the main application.
 
+### Development toolchain and source builds
+
+Use the Node.js and pnpm versions in `package.json` (`engines.node` and
+`devEngines.packageManager.version`). `.agents/setup` installs them, the frozen pnpm
+lockfile, Prisma clients, and Chromium for the browser tests.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm prisma:generate
+pnpm check
+pnpm lint
+pnpm test --browser.headless
+pnpm build
+pnpm start:prod
+```
+
+For a source Docker build, pass the Node version from the same manifest:
+
+```bash
+export NODE_VERSION="$(node -p 'require("./package.json").engines.node')"
+docker compose build
+```
+
+TypeScript stays on stable 6.x because TypeScript 7 is outside the supported peer
+ranges of `svelte-check` and `typescript-eslint`. Prisma stays on stable 7.x because
+the registry's `latest` tag currently points to an 8.x release candidate.
+
+SvelteKit 3 and adapter-node 6 are blocked for this relay: SvelteKit 3 rejects
+headerless cross-origin POST/PUT/PATCH/DELETE requests with 403 before the webhook
+handler runs. The relay must preserve support for headerless webhook requests,
+without disabling CSRF protection on authenticated application routes. SvelteKit
+2 and adapter-node 5 remain on their latest stable releases.
+
 ## Usage
 
 ### Creating a Webhook Endpoint

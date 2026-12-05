@@ -44,7 +44,8 @@
 				title="copy recovery codes"
 				class="recover-code-copy"
 				onclick={() => navigator.clipboard.writeText(recovery_codes.join('\n'))}
-				><CopyIcon />
+			>
+				<CopyIcon />
 			</button>
 			<button
 				title="download recovery codes"

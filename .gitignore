@@ -29,3 +29,6 @@ generated/*
 # volume / sqlite
 data/*
 !data/.gitkeep
+
+.amp/portals/*
+.amp/in/

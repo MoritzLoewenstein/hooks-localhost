@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export VOLTA_HOME="${VOLTA_HOME:-$HOME/.volta}"
+if [[ ! -x "$VOLTA_HOME/bin/volta" ]]; then
+  curl --compressed -fsSL https://get.volta.sh | bash -s -- --version 2.0.2 --skip-setup
+fi
+"$VOLTA_HOME/bin/volta" setup
+export PATH="$VOLTA_HOME/bin:$PATH"
+
+node_version="$(node -p 'require("./package.json").engines.node')"
+pnpm_version="$(node -p 'require("./package.json").devEngines.packageManager.version')"
+volta install "node@$node_version"
+if [[ "$(pnpm --version 2>/dev/null || true)" != "$pnpm_version" ]]; then
+  (cd "$HOME" && npm install --global "pnpm@$pnpm_version")
+fi
+
+[[ -f .env ]] || cp -- .env.example .env
+echo 'Installing pnpm dependencies'
+time pnpm install --frozen-lockfile
+echo 'Generating the Prisma client'
+time pnpm prisma:generate
+echo 'Installing Chromium for browser tests'
+time pnpm exec playwright install chromium

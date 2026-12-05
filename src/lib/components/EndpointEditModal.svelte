@@ -5,9 +5,11 @@
 	import type { Endpoint } from '../shared/types.js';
 	import { HTTP_METHODS, type HttpMethod } from '../constants';
 
-	let { onendpointUpdated = () => {} } = $props<{
+	let {
+		onendpointUpdated = () => {}
+	}: {
 		onendpointUpdated?: (endpoint: Endpoint) => void;
-	}>();
+	} = $props();
 
 	let dialog: HTMLDialogElement;
 	let loading = $state(false);
@@ -77,8 +79,8 @@
 					type="text"
 					bind:value={editTarget}
 					placeholder="http://localhost:3000/api/webhook"
-				/></label
-			>
+				/>
+			</label>
 
 			<div class="method-label">
 				<p>http method(s)</p>

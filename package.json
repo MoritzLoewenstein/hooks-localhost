@@ -21,45 +21,54 @@
 		"start:prod": "prisma migrate deploy && node server.js"
 	},
 	"devDependencies": {
-		"@eslint/compat": "^2.1.0",
-		"@eslint/js": "^9.18.0",
-		"@sveltejs/adapter-node": "^5.5.4",
-		"@sveltejs/kit": "^2.60.1",
-		"@sveltejs/vite-plugin-svelte": "^6.2.4",
-		"@types/better-sqlite3": "^7.6.13",
-		"@types/jsdom": "^27.0.0",
-		"@types/node": "^24.12.4",
-		"@vitest/browser-playwright": "^4.0.6",
-		"@vitest/ui": "^4.0.6",
-		"eslint": "^9.39.4",
-		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-svelte": "^3.17.1",
-		"globals": "^17.6.0",
-		"prettier": "^3.8.3",
+		"@eslint/compat": "^2.1.1",
+		"@eslint/config-helpers": "^0.7.0",
+		"@eslint/js": "^10.0.1",
+		"@sveltejs/adapter-node": "^5.5.8",
+		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@types/better-sqlite3": "^9.6.0",
+		"@types/jsdom": "^30.0.0",
+		"@types/node": "^26.6.11",
+		"@vitest/browser-playwright": "^5.1.2",
+		"@vitest/ui": "^5.1.2",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"eslint-plugin-svelte": "^3.24.1",
+		"globals": "^17.15.0",
+		"prettier": "^3.10.2",
 		"prettier-plugin-prisma": "^5.0.0",
-		"prettier-plugin-svelte": "^3.5.2",
-		"prisma-json-types-generator": "^5.0.0",
-		"svelte": "^5.55.7",
-		"svelte-check": "^4.4.8",
+		"prettier-plugin-svelte": "^4.2.0",
+		"prisma-json-types-generator": "^6.0.1",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.59.3",
-		"vite": "^7.3.3",
-		"vitest": "^4.0.6",
-		"vitest-browser-svelte": "^2.1.1"
+		"typescript-eslint": "^8.74.0",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2",
+		"vitest-browser-svelte": "^3.1.0"
 	},
 	"dependencies": {
-		"@prisma/adapter-better-sqlite3": "^7.8.0",
-		"@prisma/client": "^7.8.0",
-		"argon2": "^0.44.0",
-		"better-sqlite3": "^12.10.0",
-		"prisma": "^7.8.0",
-		"socket.io": "^4.8.3",
-		"socket.io-client": "^4.8.3",
+		"@prisma/adapter-better-sqlite3": "^7.10.1",
+		"@prisma/client": "^7.10.1",
+		"argon2": "^0.45.2",
+		"better-sqlite3": "^13.2.0",
+		"prisma": "^7.10.1",
+		"socket.io": "^4.8.4",
+		"socket.io-client": "^4.8.4",
 		"ulid": "^3.0.2",
-		"valibot": "^1.4.0",
-		"zod": "^4.4.3"
+		"valibot": "^1.6.0",
+		"zod": "^4.6.7"
 	},
-	"volta": {
-		"node": "24.11.1"
+	"engines": {
+		"node": "26.14.0",
+		"pnpm": "12.26.0"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.26.0",
+			"onFail": "error"
+		}
 	}
 }

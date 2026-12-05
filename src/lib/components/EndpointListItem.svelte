@@ -14,9 +14,9 @@
 	<span>{endpoint.url}</span>
 	<span class="method">{endpoint.methods.join(', ')}</span>
 	<span class="target">→ {endpoint.target}</span>
-	<button class="btn-secondary" onclick={() => navigator.clipboard.writeText(endpoint.url)}
-		>Copy URL</button
-	>
+	<button class="btn-secondary" onclick={() => navigator.clipboard.writeText(endpoint.url)}>
+		Copy URL
+	</button>
 	<button class="btn-secondary" onclick={() => onEdit(endpoint)}>Edit</button>
 	<button class="btn-secondary" onclick={() => onDelete(endpoint.id)}>Delete</button>
 </li>

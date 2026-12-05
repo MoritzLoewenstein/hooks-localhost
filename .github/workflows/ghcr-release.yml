@@ -10,17 +10,17 @@ concurrency:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       packages: write
       contents: read
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Log into GitHub Container Registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -28,5 +28,6 @@ jobs:
 
       - name: Build and Push Docker image to GHCR
         run: |
+          export NODE_VERSION="$(jq -r '.engines.node' package.json)"
           docker compose build
           docker compose push

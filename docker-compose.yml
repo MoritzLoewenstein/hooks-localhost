@@ -4,7 +4,6 @@ services:
       context: .
       dockerfile: 'Dockerfile'
       args:
-        NODE_VERSION: ${NODE_VERSION:-}
         ORIGIN: ${ORIGIN}
     image: ghcr.io/moritzloewenstein/hooks-localhost:latest
     volumes:

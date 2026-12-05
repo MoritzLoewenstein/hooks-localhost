@@ -13,6 +13,8 @@ concurrency:
 jobs:
   pull_request:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: file:./data/db.sqlite
     steps:
       - uses: actions/checkout@v7.0.1
 

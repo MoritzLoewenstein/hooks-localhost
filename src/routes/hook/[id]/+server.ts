@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
-import { getWebhookEndpointById } from '$lib/server/webhook';
-import { sendToUser, isUserConnected } from '$lib/server/websocket';
+import { getWebhookEndpointById } from '#lib/server/webhook.ts';
+import { sendToUser, isUserConnected } from '#lib/server/websocket.ts';
 import { ulid } from 'ulid';
 
 export const GET: RequestHandler = async (event) => handleWebhook(event);

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { WebhookMessage } from '../shared/types';
 	import WebhookMessageListItem from './WebhookMessageListItem.svelte';
-	import { webhookMessages } from '$lib/client/webhookMessage.svelte';
-	import { forwardWebhook } from '$lib/client/webhook-forwarder';
+	import { webhookMessages } from '#lib/client/webhookMessage.svelte.ts';
+	import { forwardWebhook } from '#lib/client/webhook-forwarder.ts';
 	import { ulid } from 'ulid';
 
 	async function handleReplay(message: WebhookMessage) {

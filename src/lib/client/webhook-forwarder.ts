@@ -1,4 +1,4 @@
-import type { WebhookMessage } from '$lib/shared/types';
+import type { WebhookMessage } from '#lib/shared/types.ts';
 
 export async function forwardWebhook(webhook: WebhookMessage): Promise<number | null> {
 	try {

@@ -1,4 +1,4 @@
-import type { HTTP_METHODS, HttpMethod } from '$lib/constants';
+import type { HTTP_METHODS, HttpMethod } from '#lib/constants.ts';
 
 export interface Endpoint {
 	id: string;

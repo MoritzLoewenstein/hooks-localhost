@@ -1,8 +1,8 @@
 import { ulid } from 'ulid';
 import { prisma as db } from './db';
-import { env } from '$env/dynamic/private';
+import { ORIGIN } from '$app/env/private';
 import { HTTP_METHODS } from '../constants';
-import type { ArrayElement } from '$lib/shared/types';
+import type { ArrayElement } from '#lib/shared/types.ts';
 import type { WebhookEndpointModel } from '../../../generated/prisma/models';
 
 type HttpMethod = ArrayElement<typeof HTTP_METHODS>;
@@ -56,7 +56,7 @@ function serializeEndpoint(endpoint: WebhookEndpointModel) {
 		userId: endpoint.userId,
 		target: endpoint.target,
 		methods: endpoint.methods,
-		url: `${env.ORIGIN}/hook/${endpoint.id}`,
+		url: `${ORIGIN}/hook/${endpoint.id}`,
 		createdAt: endpoint.createdAt.toISOString()
 	};
 }

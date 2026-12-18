@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { WebhookMessage } from '../shared/types';
-	import { formatTime } from '$lib/shared/formatters';
+	import { formatTime } from '#lib/shared/formatters.ts';
 	import RelativeDays from './RelativeDays.svelte';
 
 	interface Props {

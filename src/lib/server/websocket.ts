@@ -1,6 +1,6 @@
 import type { Socket } from 'socket.io';
 import { getSessionUserInfo } from './session';
-import type { WebSocketMessage } from '$lib/shared/types';
+import type { WebSocketMessage } from '#lib/shared/types.ts';
 
 const connections = new Map<string, Socket>();
 

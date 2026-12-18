@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
 import { io, type Socket } from 'socket.io-client';
-import type { WebSocketMessage } from '$lib/shared/types';
+import type { WebSocketMessage } from '#lib/shared/types.ts';
 import { webhookMessages } from './webhookMessage.svelte';
 
 export const connected = writable(false);

@@ -1,4 +1,4 @@
-import type { WebhookMessage } from '$lib/shared/types';
+import type { WebhookMessage } from '#lib/shared/types.ts';
 let webhookMessageState = $state<WebhookMessage[]>([]);
 
 export const webhookMessages = {

@@ -1,3 +1,4 @@
+import adapter from '@sveltejs/adapter-node';
 import { defineConfig } from 'vitest/config';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { playwright } from '@vitest/browser-playwright';
@@ -5,7 +6,11 @@ import { Server } from 'socket.io';
 
 export default defineConfig({
 	plugins: [
-		sveltekit(),
+		sveltekit({
+			adapter: adapter(),
+			compilerOptions: { experimental: { async: true } },
+			experimental: { remoteFunctions: true }
+		}),
 		{
 			name: 'sveltekit-socketio-server',
 			configureServer(server) {

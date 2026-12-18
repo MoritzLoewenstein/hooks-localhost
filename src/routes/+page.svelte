@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import Modals from '$lib/Modals.svelte';
-	import MethodDropdown from '$lib/components/MethodDropdown.svelte';
-	import EndpointList from '$lib/components/EndpointList.svelte';
-	import WebhookMessageList from '$lib/components/WebhookMessageList.svelte';
-	import { connectWebSocket, disconnectWebSocket, connected } from '$lib/client/websocket';
-	import { webhookMessages } from '$lib/client/webhookMessage.svelte';
-	import { forwardWebhook } from '$lib/client/webhook-forwarder';
+	import Modals from '#lib/Modals.svelte';
+	import MethodDropdown from '#lib/components/MethodDropdown.svelte';
+	import EndpointList from '#lib/components/EndpointList.svelte';
+	import WebhookMessageList from '#lib/components/WebhookMessageList.svelte';
+	import { connectWebSocket, disconnectWebSocket, connected } from '#lib/client/websocket.ts';
+	import { webhookMessages } from '#lib/client/webhookMessage.svelte.ts';
+	import { forwardWebhook } from '#lib/client/webhook-forwarder.ts';
 	import { createEndpoint, removeEndpoint } from './webhooks.remote';
-	import { browser, dev } from '$app/environment';
-	import EndpointEditModal from '$lib/components/EndpointEditModal.svelte';
+	import { browser, dev } from '$app/env';
+	import EndpointEditModal from '#lib/components/EndpointEditModal.svelte';
 	import type { Endpoint } from '../lib/shared/types.js';
-	import type { HttpMethod } from '$lib/constants';
+	import type { HttpMethod } from '#lib/constants.ts';
 	import { ulid } from 'ulid';
 
 	interface Props {

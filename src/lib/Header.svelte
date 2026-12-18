@@ -35,9 +35,7 @@
 		>
 			<SettingsIcon />
 		</button>
-		<a href={resolve('/logout')} title="logout" class="logout">
-			<LogoutIcon />
-		</a>
+		<a href={resolve('logout')} title="logout" class="logout"><LogoutIcon /></a>
 	{/if}
 </div>
 

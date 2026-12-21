@@ -1,4 +1,4 @@
-import { getWebhookEndpoints } from '$lib/server/webhook';
+import { getWebhookEndpoints } from '#lib/server/webhook.ts';
 import type { PageServerLoad } from './$types';
 import { error, fail } from '@sveltejs/kit';
 import {
@@ -6,7 +6,7 @@ import {
 	getSessionUserInfo,
 	updateSession,
 	SESSION_MAX_AGE
-} from '$lib/server/session';
+} from '#lib/server/session.ts';
 import {
 	isFirstUser,
 	loginUser,
@@ -14,16 +14,16 @@ import {
 	updateUserPassword,
 	getUser,
 	createUser
-} from '$lib/server/user';
+} from '#lib/server/user.ts';
 import {
 	useRecoveryCode,
 	getRecoveryCodeCount,
 	createRecoveryCodes
-} from '$lib/server/user_recovery';
-import { getUserInvites, createInvite, getInvite, verifyInvite } from '$lib/server/user_invite';
-import { db } from '$lib/server/db';
+} from '#lib/server/user_recovery.ts';
+import { getUserInvites, createInvite, getInvite, verifyInvite } from '#lib/server/user_invite.ts';
+import { db } from '#lib/server/db.ts';
 import type { Actions } from './$types';
-import HttpStatusCode from '$lib/shared/HttpStatusCode';
+import HttpStatusCode from '#lib/shared/HttpStatusCode.ts';
 
 export const load: PageServerLoad = async ({ cookies, url }) => {
 	const firstUser = await isFirstUser();

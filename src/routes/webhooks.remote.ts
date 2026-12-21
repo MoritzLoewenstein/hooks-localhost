@@ -1,15 +1,15 @@
 import { command } from '$app/server';
 import { getRequestEvent } from '$app/server';
-import { getSessionUserInfo } from '$lib/server/session';
+import { getSessionUserInfo } from '#lib/server/session.ts';
 import {
 	createWebhookEndpoint,
 	deleteWebhookEndpoint,
 	updateWebhookEndpoint
-} from '$lib/server/webhook';
-import HttpStatusCode from '$lib/shared/HttpStatusCode';
+} from '#lib/server/webhook.ts';
+import HttpStatusCode from '#lib/shared/HttpStatusCode.ts';
 import { error } from '@sveltejs/kit';
 import * as v from 'valibot';
-import { HTTP_METHODS } from '$lib/constants';
+import { HTTP_METHODS } from '#lib/constants.ts';
 
 const methodsSchema = v.pipe(
 	v.array(v.picklist(HTTP_METHODS)),

@@ -56,7 +56,7 @@
 		"@prisma/client": "^7.10.1",
 		"argon2": "^0.45.3",
 		"better-sqlite3": "^13.2.0",
-		"prisma": "^7.10.1",
+		"prisma": "^8.0.1",
 		"socket.io": "^4.8.4",
 		"socket.io-client": "^4.8.4",
 		"ulid": "^3.0.2",
